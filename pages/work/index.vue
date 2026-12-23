@@ -67,26 +67,13 @@ useHead({
 // =======================
 
 let projects = ref({})
-const config = useRuntimeConfig();
-const url = 'https://api.storyblok.com/v2/cdn/stories'
 
 // =======================
 // Request Storyblok API and generate 'projects'
 // =======================
 
-const options = {
-  server: true,
-  headers: {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  },
-  params: {
-		resolve_links: 1,
-    starts_with: 'work',
-    version: 'published',
-    token: config.public.accessTokenSb,
-  },
-}
-const { data, pending, error, refresh } = await useFetch(url, options)
+const { data } = await useStoryblokFetch({
+  params: { resolve_links: 1, starts_with: 'work' },
+})
 projects = data.value.stories.slice(1)
 </script>

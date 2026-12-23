@@ -78,6 +78,8 @@ export default defineNuxtConfig({
     githubToken: process.env.GH_TOKEN,
     dribbbleToken: process.env.DRIBBBLE_TOKEN,
     unsplashKey: process.env.UNSPLASH_KEY,
+    // Reads drafts, so it is only loaded by `nuxt dev`.
+    storyblokPreviewToken: isDev ? process.env.STORYBLOK_PREVIEW_TOKEN : '',
     public:  {
       accessTokenSb: process.env.ACCESS_TOKEN_SB,
       writeCodeSegment: isDev ? process.env.WRITE_CODE_SEGMENT_SANDBOX : process.env.WRITE_CODE_SEGMENT,

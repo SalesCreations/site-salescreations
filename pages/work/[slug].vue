@@ -1,5 +1,5 @@
 <template>
-  <div id="show-project">
+  <div id="show-project" v-editable="project.content">
     <header class="header grid gap-4 grid-cols-10 py-10">
       <div class="col-span-10 flex flex-col flex-wrap content-center">
         <h1 class="text-4xl md:text-5xl font-black mb-2">{{ project.content.title }}</h1>
@@ -51,43 +51,26 @@
 // =======================
 
 const route = useRoute()
-const config = useRuntimeConfig();
-const url = `https://api.storyblok.com/v2/cdn/stories/${route.path}`
-
-// let project = ref({});
-let project = reactive({});
 
 // =======================
 // Request Storyblok API and generate 'project'
 // =======================
 
-const options = {
-  server: false,
-  headers: {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  },
-  params: {
-    version: 'published',
-    token: config.public.accessTokenSb,
-  },
-}
-const { data, pending, error, refresh } = await useFetch(url, options)
-project = data.value.story;
+const project = await useStoryblokStory(route.path)
 
 // Generate Article content
-const articleContent = computed(() => renderRichText(project.content.new_content));
+const articleContent = computed(() => renderRichText(project.value.content.new_content));
 
 // =======================
 // <Head> define meta tags
 // =======================
 
 useHead({
-  title: project.content.title,
+  title: () => project.value.content.title,
   meta: [
     {
       name: 'description',
-      content: () => project?.content.resume
+      content: () => project.value.content.resume
     },
     {
       property: 'og:site_name',
@@ -95,11 +78,11 @@ useHead({
     },
     {
       property: 'og:title',
-      content: () => project?.content.title,
+      content: () => project.value.content.title,
     },
     {
       property: 'og:description',
-      content: () => project?.content.resume
+      content: () => project.value.content.resume
     },
     {
       property: 'og:article',
@@ -107,7 +90,7 @@ useHead({
     },
     {
       property: 'og:image',
-      content: () => project?.content.metaImage.filename
+      content: () => project.value.content.metaImage?.filename
     },
     {
       property: 'twitter:card',
@@ -115,7 +98,7 @@ useHead({
     },
     {
       property: 'twitter:image',
-      content: () => project?.content.metaImage.filename
+      content: () => project.value.content.metaImage?.filename
     },
     {
       property: 'twitter:site',

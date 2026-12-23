@@ -1,5 +1,5 @@
 <template>
-  <div id="show-writing" v-editable="post">
+  <div id="show-writing" v-editable="post.content">
     <header class="header grid gap-4 grid-cols-10 py-10">
       <div class="col-span-10 flex flex-col flex-wrap content-center">
         <h1 class="text-4xl md:text-5xl font-black mb-2">{{ post.content.title }}</h1>
@@ -32,7 +32,7 @@
     <main>
       <section class="show-writing-section">
         <!-- <article id="writing-content" v-html="articleContent"></article> -->
-        <article id="writing-content" v-editable="post">
+        <article id="writing-content">
           <Vue3RuntimeTemplate :template="resolvedRichText"></Vue3RuntimeTemplate>
         </article>
       </section>
@@ -51,36 +51,17 @@ import Vue3RuntimeTemplate from 'vue3-runtime-template';
 // initialization variables
 // =======================
 
-const isDev = process.env.NODE_ENV === 'development';
 const route = useRoute();
-const config = useRuntimeConfig();
-const url = `https://api.storyblok.com/v2/cdn/stories/${route.path}`;
-
-// let post = ref({});
-let post = reactive({});
 
 // =======================
 // Request Storyblok API and generate 'post'
 // =======================
 
-const options = {
-  server: isDev ? true : false,
-  headers: {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  },
-  params: {
-    version: isDev ? 'draft' : 'published',
-    token: config.public.accessTokenSb,
-  },
-}
-const { data, pending, error, refresh } = await useFetch(url, options);
-post = data.value.story;
-
+const post = await useStoryblokStory(route.path)
 
 // Generate Article content
 const mySchema = cloneDeep(RichTextSchema); // you can make a copy of the default RichTextSchema
-const resolvedRichText = computed(() => renderRichText(post.content.article, {
+const resolvedRichText = computed(() => renderRichText(post.value.content.article, {
   schema: mySchema,
   resolver: (component, blok) => {
     switch (component) {
@@ -99,11 +80,14 @@ const resolvedRichText = computed(() => renderRichText(post.content.article, {
 // Define Highlight
 // =======================
 
-onMounted(() => {
+const highlightCode = () => {
   document.querySelectorAll('pre > code').forEach(el => {
     hljs.highlightElement(el);
   });
-})
+}
+onMounted(highlightCode)
+// Runs again when the Visual Editor changes the article
+watch(resolvedRichText, highlightCode, { flush: 'post' })
 
 // =======================
 // General methos
@@ -124,11 +108,11 @@ const printPage = () => {
 // =======================
 
 useHead({
-  title: post?.content.title,
+  title: () => post.value.content.title,
   meta: [
     {
       name: 'description',
-      content: () => post?.content.intro
+      content: () => post.value.content.intro
     },
     {
       property: 'og:site_name',
@@ -136,11 +120,11 @@ useHead({
     },
     {
       property: 'og:title',
-      content: () => post?.content.title,
+      content: () => post.value.content.title,
     },
     {
       property: 'og:description',
-      content: () => post?.content.intro
+      content: () => post.value.content.intro
     },
     {
       property: 'og:article',
@@ -148,7 +132,7 @@ useHead({
     },
     {
       property: 'og:image',
-      content: () => post?.content.image
+      content: () => post.value.content.image
     },
     {
       property: 'twitter:card',
@@ -156,7 +140,7 @@ useHead({
     },
     {
       property: 'twitter:image',
-      content: () => post?.content.image
+      content: () => post.value.content.image
     },
     {
       property: 'twitter:site',
