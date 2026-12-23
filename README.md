@@ -13,13 +13,13 @@ It exists to solve three problems:
 
 ## Run it locally
 
-You need Node 16 (`.nvmrc`), Yarn 1 and one Storyblok token of type **public**.
+You need the Node version in `.nvmrc`, [pnpm](https://pnpm.io/installation) 11 and one Storyblok token of type **public**.
 
 ```bash
 nvm use
-yarn install
+pnpm install
 cp .env.example .env   # fill in ACCESS_TOKEN_SB
-yarn dev
+pnpm dev
 ```
 
 Open <http://localhost:3000>. Only `ACCESS_TOKEN_SB` is required: without the other keys, their sections are empty and the rest of the site works.
