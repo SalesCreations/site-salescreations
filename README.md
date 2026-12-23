@@ -1,50 +1,37 @@
 ![cover-salescreations](https://res.cloudinary.com/www-salescreations-com-br/image/upload/v1631837402/cover.png)
 # Sales//Creations Website
 
-[![NuxtJS](https://img.shields.io/badge/Nuxt-black?style=for-the-badge&logo=nuxt.js&logoColor=white)](https://nuxtjs.org/)
-[![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![GraphQL](https://img.shields.io/badge/-GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white)](https://graphql.org/)
-[![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-
 [![Netlify Status](https://api.netlify.com/api/v1/badges/bd977458-27e5-40a0-8724-20f957260039/deploy-status)](https://app.netlify.com/sites/salescreations/deploys)
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+The portfolio and blog of Rafael Sales, product designer and front-end developer, in English and Brazilian Portuguese: **[salescreations.com.br](https://salescreations.com.br/)**.
 
-## Build Setup
+It exists to solve three problems:
 
-Make sure to install the dependencies:
+- **Publish without touching code.** Articles, projects and the résumé sections are written in a visual editor, with a live preview of the real page.
+- **Keep the portfolio current.** Pinned GitHub repositories, Dribbble shots and Unsplash photos are collected on every deploy, so nobody copies them by hand.
+- **Stay fast and safe in a public repository.** Visitors get static pages, and private API keys never reach their browser.
+
+## Run it locally
+
+You need Node 16 (`.nvmrc`), Yarn 1 and one Storyblok token of type **public**.
 
 ```bash
-# yarn
+nvm use
 yarn install
-
-# npm
-npm install
-
-# pnpm
-pnpm install --shamefully-hoist
+cp .env.example .env   # fill in ACCESS_TOKEN_SB
+yarn dev
 ```
 
-## Development Server
+Open <http://localhost:3000>. Only `ACCESS_TOKEN_SB` is required: without the other keys, their sections are empty and the rest of the site works.
 
-Start the development server on http://localhost:3000
+To preview unpublished content in the Storyblok Visual Editor, follow [Edit and publish content](docs/content-editing.md).
 
-```bash
-npm run dev
-```
+## Documentation
 
-## Production
-
-Build the application for production:
-
-```bash
-npm run build
-```
-
-Locally preview production build:
-
-```bash
-npm run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+| I want to… | Read |
+|---|---|
+| Write, preview or publish an article or project | [Edit and publish content](docs/content-editing.md) |
+| Set a key, or deploy | [Environment and deploy](docs/environment-and-deploy.md) |
+| Understand how the site works, and why | [Architecture](docs/architecture.md) |
+| Fix something that broke | [Troubleshooting](docs/troubleshooting.md) |
+| Change the code with an AI agent | [AGENTS.md](AGENTS.md) |
