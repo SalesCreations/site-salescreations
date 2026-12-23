@@ -1,0 +1,68 @@
+# Architecture
+
+How the site works and why. For anyone changing the code.
+
+The site is built with Nuxt 4, Tailwind CSS and Storyblok (`@storyblok/nuxt` 12), and served as static files by Netlify.
+
+## How data reaches the page
+
+**Deployed site.** Everything is read once, during the build:
+
+```
+Storyblok (published) ──────────────────────┐
+GitHub, Dribbble, Unsplash ── server/api ───┴─► nuxt generate ─► static pages ─► visitor
+```
+
+When a visitor follows a link, the page loads its data from a `_payload.json` file created by the build. The `/api/*` routes are not deployed.
+
+**`pnpm dev`.** The server renders the first page with drafts. When you follow a link, the browser asks `/api/storyblok`, which adds the preview token on the server:
+
+```
+Storyblok (draft) ── server/api/storyblok ── page ◄── live edits ── Visual Editor
+```
+
+Without a preview token, development shows published content and prints a warning.
+
+## Where things are
+
+| Path | Contains |
+|---|---|
+| `app/composables/useStoryblokContent.js` | The only place that loads Storyblok content |
+| `app/plugins/storyblok.js` | Creates the Storyblok client |
+| `server/api/` | Calls that need a private key |
+| `app/storyblok/` | One component per Storyblok block; the file name is the block name |
+| `app/components/` | Interface components, named by folder: `cards/CardPost.vue` is `CardsCardPost` |
+| `app/pages/` | Routes. Each one also exists under `/pt-br` |
+| `i18n/locales/` | Interface text in both languages |
+
+## Decisions
+
+**Private keys stay in `server/api`.** Nuxt sends everything in `runtimeConfig.public` to the browser, inside the page. Keys therefore live in the private part, and the routes return only the fields the page shows. If a call fails, the route logs the status and returns an empty list: a broken Dribbble key should not stop an article from being published. The cost is that failures are silent, so check those sections after a deploy.
+
+**Two Storyblok tokens.** The public one is visible to visitors, so it must only read published content. The preview one reads drafts, so it is only loaded by `nuxt dev`, and `/api/storyblok` returns 404 in a build.
+
+**Content is loaded while rendering on the server.** Article and project pages once used `server: false`. Rendering them during the build then failed, so they were missing from the site: links from the lists could work, but direct links returned 404.
+
+**A page is built only if something links to it.** Nuxt starts from the routes in `nitro.prerender.routes` and follows links. A story that no page links to is not built.
+
+**The site creates its own Storyblok client.** By default, `@storyblok/nuxt` uses one token for the server and the browser. `enableSudoMode` turns that off, and `app/plugins/storyblok.js` creates the client instead: in development, the server uses the preview token and the browser asks `/api/storyblok`.
+
+**Article text is rendered with `StoryblokRichText`.** It turns Storyblok content into components without compiling templates in the browser. Code blocks use `app/components/articles/CodeBlock.vue`, which adds the colors.
+
+**The address decides the language.** `detectBrowserLanguage` is off. When it is on, the home page sends visitors to another language while it loads, and the page mixes both.
+
+**Page addresses have no trailing slash in the code.** The links use `/work`. If `nitro.prerender.routes` used `/work/`, both forms would write the same file at the same time and could corrupt it. Netlify and the sitemap add the slash.
+
+**pnpm needs a decision about install scripts.** The install fails when a dependency has a script that is not listed in `pnpm-workspace.yaml`. Use `false` unless the site needs the script.
+
+**`dev-ssl` trusts the mkcert authority.** In development, Nuxt calls itself over HTTPS. Newer Node versions reject the local certificate unless `NODE_EXTRA_CA_CERTS` points to the authority that signed it.
+
+**VWO runs before the page appears.** The A/B testing script is inline in `nuxt.config.js` and hides the page for up to 2 seconds while it loads its settings. Consider it when the first load looks slow or blank.
+
+## Common changes
+
+**Add a page.** Create it in `app/pages/`, add its text to both locale files, link it in `app/components/shared/Navbar.vue`, and add its route to `nitro.prerender.routes` and the robots `allow` list in `nuxt.config.js`.
+
+**Add a Storyblok block.** Create `app/storyblok/<BlockName>.vue` with a `block` prop and `v-editable="block"` on its root element. It also works inside article text.
+
+**Add an external source.** Create `server/api/<name>.get.js`, add its key to the private part of `runtimeConfig`, and document the variable in `.env.example` and [Environment and deploy](environment-and-deploy.md).

@@ -1,0 +1,5 @@
+# pnpm fails the install when a dependency has an install script that is not listed here.
+# `false` skips the script: the site builds without these two.
+allowBuilds:
+  core-js: false
+  esbuild: false

@@ -1,40 +1,30 @@
 {
   "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
-    "dev-ssl": "nuxt dev --https --ssl-cert localhost.pem --ssl-key localhost-key.pem",
-    "start": "nuxt start",
+    "cert": "mkcert localhost",
+    "dev-ssl": "NODE_EXTRA_CA_CERTS=\"$(mkcert -CAROOT)/rootCA.pem\" nuxt dev --https --https.cert localhost.pem --https.key localhost-key.pem",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
   },
   "devDependencies": {
-    "@nuxtjs/dotenv": "^1.4.1",
-    "@nuxtjs/i18n": "^8.0.0-beta.9",
-    "nuxt": "3.0.0",
-    "nuxt-simple-sitemap": "^1.0.7",
-    "postcss-custom-properties": "^13.1.0"
+    "@nuxtjs/i18n": "^10.8.0",
+    "nuxt": "^4.7.1",
+    "@nuxtjs/sitemap": "^9.4.1"
   },
   "dependencies": {
-    "@analytics/segment": "^1.1.4",
-    "@nuxtjs/robots": "^3.0.0",
-    "@nuxtjs/tailwindcss": "^6.3.0",
-    "@pinia/nuxt": "^0.4.5",
-    "@storyblok/nuxt": "^4.5.0",
-    "@vueuse/nuxt": "^9.6.0",
-    "analytics": "^0.8.1",
-    "axios": "^1.2.0",
-    "clone-deep": "^4.0.1",
+    "@nuxtjs/robots": "^7.3.1",
+    "@nuxtjs/tailwindcss": "^6.14.0",
+    "@storyblok/nuxt": "^12.0.0",
     "dayjs": "^1.11.6",
-    "global": "^4.4.0",
     "highlight.js": "^11.7.0",
-    "local-ssl-proxy": "^1.3.0",
-    "nuxt-graphql-client": "^0.2.25",
-    "nuxt-i18n": "^6.28.1",
-    "nuxt-lodash": "^2.4.1",
-    "reading-time": "^1.5.0",
-    "remark-reading-time": "^2.0.1",
-    "vue3-runtime-template": "^1.0.2"
+    "posthog-js": "^1.266.0"
   }
 }
