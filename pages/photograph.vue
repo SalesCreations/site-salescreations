@@ -82,29 +82,14 @@ useHead({
 // initialization variables
 // =======================
 
-const config = useRuntimeConfig();
 const numberColumn = 3
 const gutter = '14px' // 24px
-const url = 'https://api.unsplash.com/users/salescreations/photos';
 
 // =======================
-// Request Unsplash API and generate 'photos'
+// Load 'photos' through a server route, which keeps the Unsplash key private
 // =======================
 
-const options = {
-  server: false,
-  headers: { 
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    },
-    params: {
-      client_id: config.public.unsplashKey,
-      per_page: 28,
-    },
-}
-const { data } = await useLazyAsyncData('photos_lazy', () => {
-  return $fetch(url, options);
-})
+const { data } = await useFetch('/api/unsplash-photos');
 
 // Mounting gallery equal position design "unsplash"
 // =======================
