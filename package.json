@@ -18,13 +18,11 @@
     "postcss-custom-properties": "^13.1.0"
   },
   "dependencies": {
-    "@analytics/segment": "^1.1.4",
     "@nuxtjs/robots": "^3.0.0",
     "@nuxtjs/tailwindcss": "^6.3.0",
     "@pinia/nuxt": "^0.4.5",
     "@storyblok/nuxt": "^4.5.0",
     "@vueuse/nuxt": "^9.6.0",
-    "analytics": "^0.8.1",
     "axios": "^1.2.0",
     "clone-deep": "^4.0.1",
     "dayjs": "^1.11.6",

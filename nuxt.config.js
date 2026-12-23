@@ -82,7 +82,6 @@ export default defineNuxtConfig({
     storyblokPreviewToken: isDev ? process.env.STORYBLOK_PREVIEW_TOKEN : '',
     public:  {
       accessTokenSb: process.env.ACCESS_TOKEN_SB,
-      writeCodeSegment: isDev ? process.env.WRITE_CODE_SEGMENT_SANDBOX : process.env.WRITE_CODE_SEGMENT,
       posthogKey: process.env.NUXT_PUBLIC_POSTHOG_KEY,
       posthogHost: process.env.NUXT_PUBLIC_POSTHOG_HOST,
     }
