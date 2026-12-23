@@ -1,5 +1,7 @@
 # These values replace the ones in the Netlify dashboard.
 # Netlify reads the Node version from .nvmrc and the pnpm version from package.json.
 [build]
-  command = "pnpm generate"
+  # Netlify can restore a node_modules folder installed by Yarn from its cache. pnpm keeps the old
+  # packages in it and the build fails, so reinstall from zero when Yarn's marker file is there.
+  command = "if [ -f node_modules/.yarn-integrity ]; then rm -rf node_modules && pnpm install; fi && pnpm generate"
   publish = "dist"

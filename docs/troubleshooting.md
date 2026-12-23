@@ -25,6 +25,9 @@ If the variable is public, such as `ACCESS_TOKEN_SB`, it should not be marked as
 **The deploy fails with `ERR_PNPM_IGNORED_BUILDS`.**
 A new dependency has an install script. Add it to `allowBuilds` in `pnpm-workspace.yaml`.
 
+**The deploy fails with `MISSING_EXPORT`, or warns that the app resolves an old `vue`.**
+Netlify restored old packages from its cache. In **Deploys → Trigger deploy**, choose the option that clears the cache.
+
 ## In development
 
 **`STORYBLOK_PREVIEW_TOKEN is not set: showing published content`.**
