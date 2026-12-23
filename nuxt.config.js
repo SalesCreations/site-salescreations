@@ -35,7 +35,6 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@vueuse/nuxt',
     '@pinia/nuxt',
-    'nuxt-graphql-client',
     'nuxt-simple-sitemap',
     'nuxt-lodash',
     ['@nuxtjs/i18n', {
@@ -75,25 +74,15 @@ export default defineNuxtConfig({
     dirs: ['~/components'],
   },
   runtimeConfig: {
+    // Server only. Anything inside `public` is sent to every visitor's browser.
+    githubToken: process.env.GH_TOKEN,
+    dribbbleToken: process.env.DRIBBBLE_TOKEN,
+    unsplashKey: process.env.UNSPLASH_KEY,
     public:  {
-      dribbbleToken: process.env.DRIBBBLE_TOKEN,
-      unsplashKey: process.env.UNSPLASH_KEY,
       accessTokenSb: process.env.ACCESS_TOKEN_SB,
       writeCodeSegment: isDev ? process.env.WRITE_CODE_SEGMENT_SANDBOX : process.env.WRITE_CODE_SEGMENT,
       posthogKey: process.env.NUXT_PUBLIC_POSTHOG_KEY,
       posthogHost: process.env.NUXT_PUBLIC_POSTHOG_HOST,
-      'graphql-client': {
-        clients: {
-          github: {
-            host: 'https://api.github.com/graphql',
-            token: {
-              value: process.env.GH_TOKEN,
-              type: 'Bearer',
-            },
-            retainToken: true,
-          }
-        }
-      }
     }
   },
   sitemap: {

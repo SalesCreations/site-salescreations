@@ -9,7 +9,7 @@
         <h2 class="text-5xl font-black py-10">{{ $t('reposPinnedGithub') }}</h2>
         <div class="grid gap-4 grid-cols-12">
           <div
-            v-for="(repo, key) in userGitHub.user.pinnedItems.nodes"
+            v-for="(repo, key) in repos"
             :key="`${key}_${repo.id}`"
             class="col-span-12 sm:col-span-6 md:col-span-4 flex flex-wrap content-center"
           >
@@ -132,31 +132,11 @@ useHead({
 // =======================
 
 let moreShotHover = ref(false);
-const config = useRuntimeConfig();
-const url = 'https://api.dribbble.com/v2/user/shots';
 
 // =======================
-// Request Dribbble API and generate 'shots'
+// Load 'shots' and 'repos' through server routes, which keep the API tokens private
 // =======================
 
-const options = {
-  server: false,
-  headers: { 
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${config.public.dribbbleToken}`,
-  }
-}
-const { data: shots, pending, errors } = await useLazyAsyncData('shots_lazy', () => {
-  return $fetch(url, options);
-})
-
-// =======================
-// Request GitHub API in GraphQl and generate 'userGithbub'
-// =======================
-
-const { data: userGitHub } = await useAsyncGql({
-  operation: 'user',
-  variables: { limit: 5 }
-});
+const { data: shots } = await useFetch('/api/dribbble-shots');
+const { data: repos } = await useFetch('/api/github-pins');
 </script>
