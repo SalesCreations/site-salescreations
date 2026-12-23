@@ -1,8 +1,18 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-const isDev = process.env.NODE_ENV === 'development';
+// Drafts are only for `nuxt dev`, so a build never receives the preview token.
+const storyblokPreviewToken = process.env.NODE_ENV === 'development' ? process.env.STORYBLOK_PREVIEW_TOKEN : ''
+if (process.env.NODE_ENV === 'development' && !storyblokPreviewToken) {
+  console.warn('[storyblok] STORYBLOK_PREVIEW_TOKEN is not set: showing published content, without drafts')
+}
 
 export default defineNuxtConfig({
+  compatibilityDate: '2026-12-23',
   devtools: { enabled: true },
+  site: {
+    url: 'https://salescreations.com.br',
+    name: 'SalesCreations',
+    trailingSlash: true,
+  },
   app: {
     head: {
       charset: 'utf-8',
@@ -30,96 +40,64 @@ export default defineNuxtConfig({
       ]
     }
   },
-  css: ['@/assets/css/main.css'],
+  css: ['~/assets/css/main.css'],
   modules: [
     '@nuxtjs/tailwindcss',
-    '@vueuse/nuxt',
-    '@pinia/nuxt',
-    'nuxt-simple-sitemap',
-    'nuxt-lodash',
-    ['@nuxtjs/i18n', {
-      langDir: 'assets/locales/',
-      defaultLocale: 'en',
-      locales: [
-        {
-          code: 'en',
-          name: 'English',
-          file: 'en.json',
-          description: 'English',
-        },
-        {
-          code: 'pt-br',
-          name: 'Brazilian Portuguese',
-          file: 'pt-br.json',
-          description: 'Brazilian Portuguese',
-        }
-      ],
-    }],
-    ['@nuxtjs/robots', {
-      rules: {
-        UserAgent: '*',
-        Disallow: ['/*.gif', '/*.pdf', '/404.html', '/500.html'],
-        Allow: ['/', '/work/', '/about/', '/experiments/', '/photograph/', '/writing/']
-      }
-    }],
-    ['@storyblok/nuxt', {
-      accessToken: process.env.ACCESS_TOKEN_SB,
-      bridge: true,
-      apiOptions: { region: 'eu' },
-      useApiClient: true
-    }],
+    '@nuxtjs/i18n',
+    '@nuxtjs/robots',
+    '@nuxtjs/sitemap',
+    '@storyblok/nuxt',
   ],
-  components: {
-    global: true,
-    dirs: ['~/components'],
+  i18n: {
+    defaultLocale: 'en',
+    locales: [
+      { code: 'en', language: 'en', name: 'English', file: 'en.json' },
+      { code: 'pt-br', language: 'pt-BR', name: 'Brazilian Portuguese', file: 'pt-br.json' },
+    ],
+    // The address decides the language: do not redirect visitors by browser language
+    detectBrowserLanguage: false,
+    // The texts contain HTML, such as links
+    compilation: { strictMessage: false },
+  },
+  robots: {
+    disallow: ['/*.gif', '/*.pdf', '/404.html', '/500.html'],
+    allow: ['/', '/work/', '/about/', '/experiments/', '/photograph/', '/writing/'],
+  },
+  sitemap: {
+    // One /sitemap.xml with both languages, instead of one file per language
+    autoI18n: false,
+  },
+  storyblok: {
+    // The client is created in app/plugins/storyblok.js, to keep the preview token on the server
+    enableSudoMode: true,
+    clientOptions: {
+      accessToken: process.env.ACCESS_TOKEN_SB,
+      region: 'eu',
+    },
   },
   runtimeConfig: {
     // Server only. Anything inside `public` is sent to every visitor's browser.
     githubToken: process.env.GH_TOKEN,
     dribbbleToken: process.env.DRIBBBLE_TOKEN,
     unsplashKey: process.env.UNSPLASH_KEY,
-    // Reads drafts, so it is only loaded by `nuxt dev`.
-    storyblokPreviewToken: isDev ? process.env.STORYBLOK_PREVIEW_TOKEN : '',
+    storyblokPreviewToken,
     public:  {
-      accessTokenSb: process.env.ACCESS_TOKEN_SB,
+      storyblokDrafts: Boolean(storyblokPreviewToken),
       posthogKey: process.env.NUXT_PUBLIC_POSTHOG_KEY,
       posthogHost: process.env.NUXT_PUBLIC_POSTHOG_HOST,
     }
   },
-  sitemap: {
-    hostname: 'https://salescreations.com.br',
-    trailingSlash: true,
-    include: [
-      '/work',
-      '/about',
-      '/experiments',
-      '/photograph',
-      '/writing',
-    ]
-  },
-  vite: {
-    optimizeDeps: {
-      // Without this, a cold cache in `nuxt dev` loads the SDK twice in the browser:
-      // the plugin sets up one copy and the pages use the other, so article text disappears.
-      include: ['@storyblok/vue'],
-    },
-  },
-  hooks: {
-    'vite:extendConfig': (config, { isClient, isServer }) => {
-      if (isClient)
-        config.resolve.alias.vue = 'vue/dist/vue.esm-bundler.js'
-    },
-  },
   nitro: {
     prerender: {
       crawlLinks: true,
+      // Without a trailing slash, like the links: both forms would write the same file twice
       routes: [
         '/',
-        '/work/',
-        '/about/',
-        '/experiments/',
-        '/photograph/',
-        '/writing/',
+        '/work',
+        '/about',
+        '/experiments',
+        '/photograph',
+        '/writing',
       ]
     }
   }

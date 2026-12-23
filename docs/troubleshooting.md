@@ -22,6 +22,9 @@ Pages are built during the deploy. Trigger one, or [automate it](environment-and
 **Netlify blocks the deploy because it found a secret.**
 If the variable is public, such as `ACCESS_TOKEN_SB`, it should not be marked as secret. If it is private, the code is exposing it: do not bypass the check.
 
+**The deploy fails with `ERR_PNPM_IGNORED_BUILDS`.**
+A new dependency has an install script. Add it to `allowBuilds` in `pnpm-workspace.yaml`.
+
 ## In development
 
 **`STORYBLOK_PREVIEW_TOKEN is not set: showing published content`.**
@@ -33,11 +36,11 @@ The address does not match a story. Without a preview token, it can also be a st
 **`Cannot restart nuxt`, or status 503 after editing `.env`.**
 The automatic restart failed. Stop the server with `Ctrl+C` and start it again.
 
-**Every page returns 500 with `yarn dev-ssl`.**
-Node does not trust the local certificate. Run `mkcert -install` and `yarn cert`, then start again.
+**Every page returns 500 with `pnpm dev-ssl`.**
+Node does not trust the local certificate. Run `mkcert -install` and `pnpm cert`, then start again.
 
-**Article text appears and then disappears.**
-The browser loaded two copies of the Storyblok SDK. Check that `@storyblok/vue` is still in `vite.optimizeDeps.include`, then delete `node_modules/.vite` and restart.
+**The preview opens but does not change while you type.**
+The page only follows the story that is open in the editor. Check that the preview shows that story, and that it was opened from the Visual Editor, not in a normal tab.
 
 **The Visual Editor shows a blank page.**
-Open `https://localhost:3000` in a normal tab first. If the browser warns about the certificate, run `mkcert -install`. If the page does not load, `yarn dev-ssl` is not running.
+Open `https://localhost:3000` in a normal tab first. If the browser warns about the certificate, run `mkcert -install`. If the page does not load, `pnpm dev-ssl` is not running.

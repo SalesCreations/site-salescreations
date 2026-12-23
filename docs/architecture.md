@@ -2,7 +2,7 @@
 
 How the site works and why. For anyone changing the code.
 
-The site is built with Nuxt 3.0.0, Tailwind CSS and Storyblok, and served as static files by Netlify.
+The site is built with Nuxt 4, Tailwind CSS and Storyblok (`@storyblok/nuxt` 12), and served as static files by Netlify.
 
 ## How data reaches the page
 
@@ -10,12 +10,12 @@ The site is built with Nuxt 3.0.0, Tailwind CSS and Storyblok, and served as sta
 
 ```
 Storyblok (published) ──────────────────────┐
-GitHub, Dribbble, Unsplash ── server/api ───┴─► nuxt build ─► static pages ─► visitor
+GitHub, Dribbble, Unsplash ── server/api ───┴─► nuxt generate ─► static pages ─► visitor
 ```
 
-When a visitor follows a link, the page loads its data from a `_payload.js` file created by the build. The `/api/*` routes are not deployed.
+When a visitor follows a link, the page loads its data from a `_payload.json` file created by the build. The `/api/*` routes are not deployed.
 
-**`yarn dev`.** Pages are rendered on each request, and Storyblok content goes through `/api/storyblok`, which adds the preview token on the server:
+**`pnpm dev`.** The server renders the first page with drafts. When you follow a link, the browser asks `/api/storyblok`, which adds the preview token on the server:
 
 ```
 Storyblok (draft) ── server/api/storyblok ── page ◄── live edits ── Visual Editor
@@ -27,13 +27,13 @@ Without a preview token, development shows published content and prints a warnin
 
 | Path | Contains |
 |---|---|
-| `composables/useStoryblokContent.js` | The only place that loads Storyblok content |
+| `app/composables/useStoryblokContent.js` | The only place that loads Storyblok content |
+| `app/plugins/storyblok.js` | Creates the Storyblok client |
 | `server/api/` | Calls that need a private key |
-| `storyblok/` | One component per Storyblok block; the file name is the block name |
-| `components/` | Interface components, named by folder: `cards/CardPost.vue` is `CardsCardPost` |
-| `pages/` | Routes. Each one also exists under `/pt-br` |
-| `assets/locales/` | Interface text in both languages |
-| `services/` | Unused code from an earlier version |
+| `app/storyblok/` | One component per Storyblok block; the file name is the block name |
+| `app/components/` | Interface components, named by folder: `cards/CardPost.vue` is `CardsCardPost` |
+| `app/pages/` | Routes. Each one also exists under `/pt-br` |
+| `i18n/locales/` | Interface text in both languages |
 
 ## Decisions
 
@@ -45,9 +45,15 @@ Without a preview token, development shows published content and prints a warnin
 
 **A page is built only if something links to it.** Nuxt starts from the routes in `nitro.prerender.routes` and follows links. A story that no page links to is not built.
 
-**One copy of the Storyblok SDK in development.** With an empty Vite cache, the Storyblok plugin and the pages loaded different copies, and article text disappeared after the page loaded. Listing `@storyblok/vue` in `vite.optimizeDeps.include` prevents this.
+**The site creates its own Storyblok client.** By default, `@storyblok/nuxt` uses one token for the server and the browser. `enableSudoMode` turns that off, and `app/plugins/storyblok.js` creates the client instead: in development, the server uses the preview token and the browser asks `/api/storyblok`.
 
-**Vue is sent with its template compiler.** Articles can contain Spotify and YouTube blocks. Their HTML is turned into components in the browser by `vue3-runtime-template`, which needs the compiler. This is why `nuxt.config.js` has an alias for `vue`.
+**Article text is rendered with `StoryblokRichText`.** It turns Storyblok content into components without compiling templates in the browser. Code blocks use `app/components/articles/CodeBlock.vue`, which adds the colors.
+
+**The address decides the language.** `detectBrowserLanguage` is off. When it is on, the home page sends visitors to another language while it loads, and the page mixes both.
+
+**Page addresses have no trailing slash in the code.** The links use `/work`. If `nitro.prerender.routes` used `/work/`, both forms would write the same file at the same time and could corrupt it. Netlify and the sitemap add the slash.
+
+**pnpm needs a decision about install scripts.** The install fails when a dependency has a script that is not listed in `pnpm-workspace.yaml`. Use `false` unless the site needs the script.
 
 **`dev-ssl` trusts the mkcert authority.** In development, Nuxt calls itself over HTTPS. Newer Node versions reject the local certificate unless `NODE_EXTRA_CA_CERTS` points to the authority that signed it.
 
@@ -55,8 +61,8 @@ Without a preview token, development shows published content and prints a warnin
 
 ## Common changes
 
-**Add a page.** Create it in `pages/`, add its text to both locale files, link it in `components/shared/Navbar.vue`, and add its route to `nitro.prerender.routes`, `sitemap.include` and the robots `Allow` list in `nuxt.config.js`.
+**Add a page.** Create it in `app/pages/`, add its text to both locale files, link it in `app/components/shared/Navbar.vue`, and add its route to `nitro.prerender.routes` and the robots `allow` list in `nuxt.config.js`.
 
-**Add a Storyblok block.** Create `storyblok/<BlockName>.vue` with a `blok` prop and `v-editable="blok"` on its root element. Blocks inside article text are different: they also need a case in the `resolver` of `pages/writing/[slug].vue`.
+**Add a Storyblok block.** Create `app/storyblok/<BlockName>.vue` with a `block` prop and `v-editable="block"` on its root element. It also works inside article text.
 
 **Add an external source.** Create `server/api/<name>.get.js`, add its key to the private part of `runtimeConfig`, and document the variable in `.env.example` and [Environment and deploy](environment-and-deploy.md).

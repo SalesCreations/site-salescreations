@@ -1,0 +1,5 @@
+# These values replace the ones in the Netlify dashboard.
+# Netlify reads the Node version from .nvmrc and the pnpm version from package.json.
+[build]
+  command = "pnpm generate"
+  publish = "dist"
