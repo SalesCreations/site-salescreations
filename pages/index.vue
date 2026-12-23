@@ -91,10 +91,6 @@ const { locale } = useI18n();
 let isEnglishI18n = locale.value === 'en';
 
 // general variables
-const isDev = process.env.NODE_ENV === 'development';
-const config = useRuntimeConfig();
-const url = 'https://api.storyblok.com/v2/cdn/stories'
-
 let projects = ref({});
 let posts = ref({});
 
@@ -102,20 +98,9 @@ let posts = ref({});
 // Request Storyblok API and generate 'projects'
 // =======================
 
-const projectsOptions = {
-  server: true,
-  headers: {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  },
-  params: {
-		resolve_links: 1,
-    starts_with: 'work',
-    version: isDev ? 'draft' : 'published',
-    token: config.public.accessTokenSb,
-  },
-}
-const { data: projectsData, pending: projectPending } = await useFetch(url, projectsOptions)
+const { data: projectsData } = await useStoryblokFetch({
+  params: { resolve_links: 1, starts_with: 'work' },
+})
 projects = projectsData.value.stories?.slice(1)
 
 // =======================
@@ -123,21 +108,9 @@ projects = projectsData.value.stories?.slice(1)
 // =======================
 
 let pathWriting = async () => isEnglishI18n ? '[default]/writing/' : '[default]/pt-br/writing';
-const postsOptions = {
-  server: true,
-  headers: {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  },
-  params: {
-		resolve_links: 1,
-    starts_with: await pathWriting(),
-    version: isDev ? 'draft' : 'published',
-    token: config.public.accessTokenSb,
-  },
-}
-
-const { data: postsData, pending: postsPending } = await useFetch(url, postsOptions)
+const { data: postsData } = await useStoryblokFetch({
+  params: { resolve_links: 1, starts_with: await pathWriting() },
+})
 posts = postsData.value.stories?.slice(1)
 </script>
 

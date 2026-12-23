@@ -12,7 +12,8 @@ import { useRoute } from 'vue-router';
 const route = useRoute();
 
 const analyticPage = (eventName) => {
-  analytics.page(eventName);
+  // Segment defines `window.analytics`; it is missing without a write key or with an ad blocker
+  window.analytics?.page(eventName);
 }
 
 watch(() => route.name, () => {

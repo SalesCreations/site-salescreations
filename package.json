@@ -3,7 +3,8 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
-    "dev-ssl": "nuxt dev --https --ssl-cert localhost.pem --ssl-key localhost-key.pem",
+    "cert": "mkcert localhost",
+    "dev-ssl": "NODE_EXTRA_CA_CERTS=\"$(mkcert -CAROOT)/rootCA.pem\" nuxt dev --https --ssl-cert localhost.pem --ssl-key localhost-key.pem",
     "start": "nuxt start",
     "generate": "nuxt generate",
     "preview": "nuxt preview",

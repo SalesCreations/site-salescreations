@@ -12,8 +12,8 @@
       <section class="finish-section pt-20 pb-10">
         <SharedElementSalesCreations />
       </section>
-      <div v-if="story.story.content.component" v-editable="story.story.content.component">
-				<StoryblokComponent :is="blok.component" v-for="blok in story.story.content.body" :key="blok._uid" :blok="blok" />
+      <div v-if="story.content.component" v-editable="story.content">
+        <StoryblokComponent v-for="blok in story.content.body" :key="blok._uid" :blok="blok" />
       </div>
       <section class="resume-section my-10">
         <BannersBannerCta />
@@ -83,10 +83,6 @@ const { locale } = useI18n();
 let isEnglishI18n = locale.value === 'en';
 
 // general variables
-const isDev = process.env.NODE_ENV === 'development';
-const config = useRuntimeConfig();
-const url = 'https://api.storyblok.com/v2/cdn/stories/about';
-
 let age = ref(0);
 let designStart = ref(0);
 let techStart = ref(0);
@@ -95,21 +91,10 @@ let techStart = ref(0);
 // Request Storyblok API and generate 'story'
 // =======================
 
-let pathAbout = async () => isEnglishI18n ? null : 'pt-br';
-const options = {
-  server: true,
-  headers: {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  },
-  params: {
-		resolve_links: 1,
-    version: isDev ? 'draft' : 'published',
-    language: await pathAbout(),
-    token: config.public.accessTokenSb
-  },
-}
-const { data: story, pending, error, refresh } = await useFetch(url, options)
+const story = await useStoryblokStory('about', {
+  resolve_links: 1,
+  ...(isEnglishI18n ? {} : { language: 'pt-br' }),
+})
 
 // =======================
 // Setting Dates Information about me
@@ -124,7 +109,4 @@ function datesInfo() {
   techStart = parseInt(dayjs().format('YYYY')) - 2013
 }
 datesInfo()
-onMounted(() => {
-	useStoryblokBridge(story.value.story.id, (evStory) => (story.value.story = evStory));
-});
 </script>

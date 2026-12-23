@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-editable="blok">
     <iframe
       style="border-radius:12px"
       :src="blok.url.url" 
@@ -17,7 +17,7 @@
 <script setup>
 const props = defineProps({
   blok: {
-    type: String,
+    type: Object,
     required: true,
   },
 })

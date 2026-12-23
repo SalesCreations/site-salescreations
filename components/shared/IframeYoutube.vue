@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-editable="blok">
     <iframe 
       class="w-full aspect-video"
       :src="blok.url.url" 
@@ -16,7 +16,7 @@
 <script setup>
 const props = defineProps({
   blok: {
-    type: String,
+    type: Object,
     required: true,
   },
 })
