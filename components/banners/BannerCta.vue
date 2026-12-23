@@ -11,12 +11,12 @@
 </template>
 
 <script setup>
-const openResume = () => {
-  analytics.track('open_my_resume', {
-    openResume: true,
-  })
-}
+const { $posthog } = useNuxtApp()
 
+// `$posthog` is missing on the server and when no key is set
+const openResume = () => {
+  $posthog?.capture('open_my_resume')
+}
 </script>
 
 <style scoped>
