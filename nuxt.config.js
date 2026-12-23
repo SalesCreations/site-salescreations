@@ -97,6 +97,13 @@ export default defineNuxtConfig({
       '/writing',
     ]
   },
+  vite: {
+    optimizeDeps: {
+      // Without this, a cold cache in `nuxt dev` loads the SDK twice in the browser:
+      // the plugin sets up one copy and the pages use the other, so article text disappears.
+      include: ['@storyblok/vue'],
+    },
+  },
   hooks: {
     'vite:extendConfig': (config, { isClient, isServer }) => {
       if (isClient)
