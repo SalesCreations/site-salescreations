@@ -5,7 +5,7 @@ Start from what you see.
 ## On the deployed site
 
 **The repositories, shots or photos are empty.**
-The API rejected the key or it is missing. Look in the deploy log for `[github-pins]`, `[dribbble-shots]` or `[unsplash-photos]` followed by `request failed with status`. Status 401 means the key is invalid. If the log shows nothing, the variable is not set for that deploy context. Fix it in Netlify and deploy again.
+The API rejected the key or it is missing. Look in the deploy log for `[github-pins]`, `[dribbble-shots]` or `[unsplash-photos]` followed by `request failed with status`. Status 401 means the key is invalid. Status 403 or 429 from Unsplash usually means the hourly request limit was reached: wait an hour and deploy again. If only some photos are missing, one of its pages failed. If the log shows nothing, the variable is not set for that deploy context. Fix it in Netlify and deploy again.
 
 **The books section is missing.**
 Look in the deploy log for `[goodreads-books]`. Status 200 means Goodreads answered without books: the profile is private, the user ID in `server/api/goodreads-books.get.js` is wrong, or the widget's HTML changed.
