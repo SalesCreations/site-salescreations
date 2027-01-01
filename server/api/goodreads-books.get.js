@@ -2,6 +2,8 @@
 // a script that contains the HTML of the books on a shelf. It needs no key.
 const userId = '133687174'
 const maxBooks = 12
+// First year with books that have a reading date
+const firstYear = 2021
 
 const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }
 const toText = (html = '') =>
@@ -24,6 +26,8 @@ const parseBooks = (script) =>
       const [, cover] = html.match(/<img[^>]*src="([^"]+)"/) ?? []
       return {
         id: url?.split('/').pop(),
+        // The cover's file name is the book ID, which the "Year in Books" pages also use
+        bookId: cover?.match(/\/(\d+)\.[^/]*$/)?.[1],
         url,
         title: toText(title),
         author: toText(author),
@@ -34,6 +38,33 @@ const parseBooks = (script) =>
       }
     })
     .filter(({ url, title, cover }) => url?.startsWith('https://www.goodreads.com/') && title && cover)
+
+// The widget has no reading date, and the pages that show it need a login.
+// The public "Year in Books" pages list the books read in each year.
+const loadReadYears = async () => {
+  const years = {}
+  const count = new Date().getFullYear() - firstYear + 1
+  const pages = await Promise.all(
+    Array.from({ length: count }, async (_, index) => {
+      const year = firstYear + index
+      try {
+        const html = await $fetch(`https://www.goodreads.com/user/year_in_books/${year}/${userId}`, { responseType: 'text' })
+        return { year, html: html ?? '' }
+      } catch (error) {
+        const status = error?.response?.status ?? 'unknown'
+        // A year without books can answer 404
+        if (status !== 404) console.error(`[goodreads-books] year ${year} request failed with status`, status)
+        return { year, html: '' }
+      }
+    })
+  )
+  // In ascending order, so a book that was read again keeps the last year
+  for (const { year, html } of pages) {
+    for (const [, bookId] of html.matchAll(/\/book\/show\/(\d+)/g)) years[bookId] = year
+  }
+  if (!Object.keys(years).length) console.error('[goodreads-books] request failed with status 200: no books in the years')
+  return years
+}
 
 export default defineEventHandler(async () => {
   const shelfUrl = `https://www.goodreads.com/review/list/${userId}?shelf=read`
@@ -58,7 +89,8 @@ export default defineEventHandler(async () => {
     const books = parseBooks(script)
     // Goodreads answers 200 even when the profile is private or does not exist
     if (!books.length) console.error('[goodreads-books] request failed with status 200: no books in the widget')
-    return { shelfUrl, books }
+    const years = await loadReadYears()
+    return { shelfUrl, books: books.map(({ bookId, ...book }) => ({ ...book, readYear: years[bookId] })) }
   } catch (error) {
     console.error('[goodreads-books] request failed with status', error?.response?.status ?? 'unknown')
     return { shelfUrl, books: [] }

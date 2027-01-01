@@ -25,6 +25,7 @@
     <p v-if="book.rating" class="text-sm" role="img" :aria-label="$t('bookRating', { rating: book.rating })">
       {{ '★'.repeat(book.rating) }}<span class="text-gray-300">{{ '★'.repeat(5 - book.rating) }}</span>
     </p>
+    <p v-if="book.readYear" class="text-xs text-gray-500">{{ $t('bookReadIn', { year: book.readYear }) }}</p>
   </a>
 </template>
 
