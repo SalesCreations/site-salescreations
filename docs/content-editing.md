@@ -11,6 +11,11 @@ For whoever writes on the site, and for anyone setting up the editor.
 | About | The blocks below the introduction, such as skills and timeline |
 | Home, Experiments, Photograph | They open, but their text is in `i18n/locales/*.json` |
 
+These are changed in the code, not in Storyblok:
+
+- **Résumé.** Replace `public/cv-rafael-en.pdf` and keep the name. The button on the About page opens this file in both languages; nothing links to `cv-rafael-pt-br.pdf`.
+- **Title and description in search results**, for every page except articles and projects. They are in `useHead`, in each file of `app/pages/`, and are in English for both languages.
+
 ## Preview drafts on your computer
 
 Drafts are only visible while the site runs on your machine. The deployed site always shows published content.
@@ -43,6 +48,35 @@ If a story opens the wrong page, set its **Real path** in the editor's **Config*
 
 1. Click **Publish** in Storyblok.
 2. Deploy the site. Pages are built during the deploy, so publishing alone does not change them. See [Environment and deploy](environment-and-deploy.md#publish-content-automatically).
+
+## What each field does
+
+The names are the ones in Storyblok. If you rename a field there, the site stops showing it.
+
+**Article**
+
+| Field | Where it appears |
+|---|---|
+| `title` | Lists, page and search results |
+| `intro` | Lists and search results, not on the article page |
+| `image` | Top of the article, and the preview when the link is shared |
+| `article` | The text |
+| `portuguese` | Lists: 🇧🇷 when on, 🇬🇧 when off. It does not change the address |
+
+The date is the first time the story was published, and editing does not change it.
+
+**Project**
+
+| Field | Where it appears |
+|---|---|
+| `title`, `year` | Lists and page |
+| `type`, `thumbnail` | Lists |
+| `resume` | Lists and search results, not on the project page |
+| `cover`, `company`, `team`, `tool`, `role` | Top of the page |
+| `new_content` | The text |
+| `metaImage` | The preview when the link is shared |
+
+**YouTube and Spotify blocks** show the address in an iframe as it is, so use the one from **Share → Embed** (`https://www.youtube.com/embed/…`), not the one from the browser.
 
 ## Where a story must be
 
