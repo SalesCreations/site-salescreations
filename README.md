@@ -33,5 +33,7 @@ To preview unpublished content in the Storyblok Visual Editor, follow [Edit and 
 | Write, preview or publish an article or project | [Edit and publish content](docs/content-editing.md) |
 | Set a key, or deploy | [Environment and deploy](docs/environment-and-deploy.md) |
 | Understand how the site works, and why | [Architecture](docs/architecture.md) |
+| See what visitors do, or test a variation | [Analytics and experiments](docs/analytics.md) |
 | Fix something that broke | [Troubleshooting](docs/troubleshooting.md) |
-| Change the code with an AI agent | [AGENTS.md](AGENTS.md) |
+| Ask an AI agent for a change | [Ask an AI agent for a change](docs/working-with-agents.md) |
+| Know the rules for changing the code | [AGENTS.md](AGENTS.md) |

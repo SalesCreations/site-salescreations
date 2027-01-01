@@ -57,7 +57,7 @@ Without a preview token, development shows published content and prints a warnin
 
 **`dev-ssl` trusts the mkcert authority.** In development, Nuxt calls itself over HTTPS. Newer Node versions reject the local certificate unless `NODE_EXTRA_CA_CERTS` points to the authority that signed it.
 
-**VWO runs before the page appears.** The A/B testing script is inline in `nuxt.config.js` and hides the page for up to 2 seconds while it loads its settings. Consider it when the first load looks slow or blank.
+**VWO runs before the page appears.** The A/B testing script is inline in `nuxt.config.js` and hides the page for up to 2 seconds while it loads its settings. Consider it when the first load looks slow or blank. See [Analytics and experiments](analytics.md#open-a-page-without-vwo).
 
 ## Common changes
 
