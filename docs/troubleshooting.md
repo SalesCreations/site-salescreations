@@ -7,6 +7,9 @@ Start from what you see.
 **The repositories, shots or photos are empty.**
 The API rejected the key or it is missing. Look in the deploy log for `[github-pins]`, `[dribbble-shots]` or `[unsplash-photos]` followed by `request failed with status`. Status 401 means the key is invalid. If the log shows nothing, the variable is not set for that deploy context. Fix it in Netlify and deploy again.
 
+**The books section is missing.**
+Look in the deploy log for `[goodreads-books]`. Status 200 means Goodreads answered without books: the profile is private, the user ID in `server/api/goodreads-books.get.js` is wrong, or the widget's HTML changed.
+
 **An article or project returns 404.**
 Check, in this order:
 1. It is published in Storyblok, not only saved.
