@@ -26,6 +26,7 @@
             </a>
           </div>
         </div>
+        <div v-if="hasMore" ref="loadMoreTrigger" aria-hidden="true"></div>
       </section>
     </main>
   </div>
@@ -84,31 +85,51 @@ useHead({
 
 const numberColumn = 3
 const gutter = '14px' // 24px
+const gapRatio = 0.1 // Space between photos, as an approximate fraction of the column width
+const photosPerBatch = 30
 
 // =======================
 // Load 'photos' through a server route, which keeps the Unsplash key private
 // =======================
 
-const { data } = await useFetch('/api/unsplash-photos');
+const { data } = await useFetch('/api/unsplash-photos', { default: () => [] })
 
-// Mounting gallery equal position design "unsplash"
+// =======================
+// The build loads every photo; the page shows more of them as the visitor scrolls
 // =======================
 
-const photos = computed({
-  get() {
-    if(data.value) {
-      let resp = []
-      data.value.map((photo, index) => {
-        let col = index % numberColumn
-        if (resp[col]) {
-          resp[col].push(photo)
-        } else {
-          resp[col] = [photo]
-        }    
-      })
-      return resp
-    }
-  },
+const visibleCount = ref(photosPerBatch)
+const hasMore = computed(() => visibleCount.value < data.value.length)
+const loadMoreTrigger = ref(null)
+let observer
+
+onMounted(() => {
+  observer = new IntersectionObserver(async ([entry]) => {
+    if (!entry.isIntersecting) return
+    visibleCount.value += photosPerBatch
+    await nextTick()
+    // Observing again checks the new position, in case the trigger is still near the screen
+    observer.disconnect()
+    if (loadMoreTrigger.value) observer.observe(loadMoreTrigger.value)
+  }, { rootMargin: '1000px 0px' })
+  if (loadMoreTrigger.value) observer.observe(loadMoreTrigger.value)
+})
+
+onBeforeUnmount(() => observer?.disconnect())
+
+// Mounting gallery equal position design "unsplash"
+// Each photo goes to the shortest column, so the columns end at a similar height
+// =======================
+
+const photos = computed(() => {
+  const columns = Array.from({ length: numberColumn }, () => [])
+  const heights = columns.map(() => 0)
+  for (const photo of data.value.slice(0, visibleCount.value)) {
+    const shortest = heights.indexOf(Math.min(...heights))
+    columns[shortest].push(photo)
+    heights[shortest] += photo.height / photo.width + gapRatio
+  }
+  return columns
 })
 </script>
 
