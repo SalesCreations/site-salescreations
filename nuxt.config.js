@@ -7,7 +7,13 @@ if (process.env.NODE_ENV === 'development' && !storyblokPreviewToken) {
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-23',
-  devtools: { enabled: true },
+  devtools: {
+    enabled: true,
+
+    timeline: {
+      enabled: true
+    }
+  },
   site: {
     url: 'https://salescreations.com.br',
     name: 'SalesCreations',
