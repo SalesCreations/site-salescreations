@@ -20,9 +20,9 @@ Restart the dev server after changing `.env`.
 
 Netlify deploys `main` to production and creates a preview for each pull request. The build command and folder are in `netlify.toml`, which replaces the values in the Netlify dashboard. Node comes from `.nvmrc` and pnpm from `packageManager` in `package.json`.
 
-GitHub, Dribbble, Unsplash and Storyblok are read **during the build**. To show new content, or to apply a new key, run a new deploy: **Deploys → Trigger deploy**.
+GitHub, Dribbble, Unsplash, Goodreads and Storyblok are read **during the build**. To show new content, or to apply a new key, run a new deploy: **Deploys → Trigger deploy**.
 
-After a deploy, check `/experiments` and `/photograph`. A rejected key does not fail the build; it leaves the section empty.
+After a deploy, check `/experiments` and `/photograph`. A rejected key does not fail the build; it leaves the section empty. The Goodreads section needs no key, and disappears when no book is found.
 
 ## Publish content automatically
 

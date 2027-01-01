@@ -9,8 +9,8 @@ The site is built with Nuxt 4, Tailwind CSS and Storyblok (`@storyblok/nuxt` 12)
 **Deployed site.** Everything is read once, during the build:
 
 ```
-Storyblok (published) ──────────────────────┐
-GitHub, Dribbble, Unsplash ── server/api ───┴─► nuxt generate ─► static pages ─► visitor
+Storyblok (published) ──────────────────────────────┐
+GitHub, Dribbble, Unsplash, Goodreads ─ server/api ─┴─► nuxt generate ─► static pages ─► visitor
 ```
 
 When a visitor follows a link, the page loads its data from a `_payload.json` file created by the build. The `/api/*` routes are not deployed.
@@ -29,7 +29,7 @@ Without a preview token, development shows published content and prints a warnin
 |---|---|
 | `app/composables/useStoryblokContent.js` | The only place that loads Storyblok content |
 | `app/plugins/storyblok.js` | Creates the Storyblok client |
-| `server/api/` | Calls that need a private key |
+| `server/api/` | Calls to external services, including those that need a private key |
 | `app/storyblok/` | One component per Storyblok block; the file name is the block name |
 | `app/components/` | Interface components, named by folder: `cards/CardPost.vue` is `CardsCardPost` |
 | `app/pages/` | Routes. Each one also exists under `/pt-br` |
@@ -38,6 +38,8 @@ Without a preview token, development shows published content and prints a warnin
 ## Decisions
 
 **Private keys stay in `server/api`.** Nuxt sends everything in `runtimeConfig.public` to the browser, inside the page. Keys therefore live in the private part, and the routes return only the fields the page shows. If a call fails, the route logs the status and returns an empty list: a broken Dribbble key should not stop an article from being published. The cost is that failures are silent, so check those sections after a deploy.
+
+**Books come from the Goodreads widget.** Goodreads stopped giving out API keys, and its shelf RSS feeds returned 404 when this was built (January 2027). `server/api/goodreads-books.get.js` reads the public widget made for embedding a shelf, and the user ID is in that file. It uses the grid widget, which has only covers, titles and links: the custom widget also has authors and ratings, but it returned 5 of the 38 books. The HTML can change without notice. When no book is found, the page hides the section.
 
 **Two Storyblok tokens.** The public one is visible to visitors, so it must only read published content. The preview one reads drafts, so it is only loaded by `nuxt dev`, and `/api/storyblok` returns 404 in a build.
 

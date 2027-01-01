@@ -8,7 +8,7 @@ The portfolio and blog of Rafael Sales, product designer and front-end developer
 It exists to solve three problems:
 
 - **Publish without touching code.** Articles, projects and the résumé sections are written in a visual editor, with a live preview of the real page.
-- **Keep the portfolio current.** Pinned GitHub repositories, Dribbble shots and Unsplash photos are collected on every deploy, so nobody copies them by hand.
+- **Keep the portfolio current.** Pinned GitHub repositories, Dribbble shots, Goodreads books and Unsplash photos are collected on every deploy, so nobody copies them by hand.
 - **Stay fast and safe in a public repository.** Visitors get static pages, and private API keys never reach their browser.
 
 ## Run it locally

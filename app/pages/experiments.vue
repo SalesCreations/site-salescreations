@@ -76,6 +76,15 @@
           </div>
         </div>
       </section>
+      <section v-if="goodreads?.books.length" class="goodreads-section">
+        <h2 class="text-5xl font-black py-10">{{ $t('booksReadOnGoodreads') }}</h2>
+        <div class="grid gap-x-4 gap-y-8 grid-cols-2 sm:grid-cols-3 md:grid-cols-6">
+          <CardsCardBook v-for="book in goodreads.books" :key="`book-${book.id}`" :book="book" />
+        </div>
+        <p class="pt-10">
+          <a :href="goodreads.shelfUrl" target="_blank" rel="noreferrer" class="underline">{{ $t('seeAllBooks') }}</a>
+        </p>
+      </section>
     </main>
   </div>  
 </template>
@@ -134,9 +143,10 @@ useHead({
 let moreShotHover = ref(false);
 
 // =======================
-// Load 'shots' and 'repos' through server routes, which keep the API tokens private
+// Load 'shots', 'repos' and 'goodreads' through server routes, which keep the API tokens private
 // =======================
 
 const { data: shots } = await useFetch('/api/dribbble-shots');
 const { data: repos } = await useFetch('/api/github-pins');
+const { data: goodreads } = await useFetch('/api/goodreads-books');
 </script>
