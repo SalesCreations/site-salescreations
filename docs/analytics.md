@@ -1,11 +1,10 @@
-# Analytics and experiments
+# Analytics
 
-For anyone who wants to know what visitors do, or to test a change with part of them.
+For anyone who wants to know what visitors do.
 
 | I want to… | Tool | Where it is |
 |---|---|---|
 | See visits, and who opens the résumé | PostHog | `app/plugins/posthog.client.ts` |
-| Show a variation of a page to some visitors | VWO | Inline script in `nuxt.config.js` |
 
 ## What PostHog receives
 
@@ -28,7 +27,3 @@ const onClick = () => $posthog?.capture('event_name')
 ```
 
 Add the event to the table above. Do not send names, emails or other personal data.
-
-## Open a page without VWO
-
-VWO hides the page for up to 2 seconds while it loads. To check whether it causes a problem, add `?__vwo_disable__` to the address.

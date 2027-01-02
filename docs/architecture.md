@@ -56,7 +56,7 @@ Without a preview token, development shows published content and prints a warnin
 
 **Tailwind also scans `app/storyblok/`.** `@nuxtjs/tailwindcss` only looks for classes in the default Nuxt folders, such as `app/components/` and `app/pages/`. A class used only in a Storyblok block then gets no CSS, without any warning: YouTube videos lost their 16:9 shape this way. `tailwindcss.config.content` in `nuxt.config.js` adds the folder. Do the same for any new folder with components outside the default ones.
 
-**The dark theme is a class on `<html>`.** The site follows the visitor's system until they use the button in the menu, and the browser then remembers the choice. The pages are built before anyone visits them, so they cannot contain the visitor's theme: an inline script in `nuxt.config.js` adds the `dark` class before the page appears, and there is no white flash. It runs after the VWO script, because VWO covers the page with a white layer that must also become dark. `app/composables/useTheme.js` changes the theme. Printed pages are always light.
+**The dark theme is a class on `<html>`.** The site follows the visitor's system until they use the button in the menu, and the browser then remembers the choice. The pages are built before anyone visits them, so they cannot contain the visitor's theme: an inline script in `nuxt.config.js` adds the `dark` class before the page appears, and there is no white flash. `app/composables/useTheme.js` changes the theme. Printed pages are always light.
 
 **Comments are GitHub Discussions.** `app/components/articles/Comments.vue` shows them with [giscus](https://giscus.app), so the site needs no database or private key. Visitors need a GitHub account to comment. The browser loads the comments directly from giscus.app, so new ones appear without a deploy. Each article has its own discussion, in each language, found by its Storyblok address (such as `pt-br/writing/meus-celulares`). The page address is not used because it can end with a slash or not. giscus creates the discussion at the first comment or reaction.
 
@@ -67,8 +67,6 @@ Without a preview token, development shows published content and prints a warnin
 **pnpm needs a decision about install scripts.** The install fails when a dependency has a script that is not listed in `pnpm-workspace.yaml`. Use `false` unless the site needs the script.
 
 **`dev-ssl` trusts the mkcert authority.** In development, Nuxt calls itself over HTTPS. Newer Node versions reject the local certificate unless `NODE_EXTRA_CA_CERTS` points to the authority that signed it.
-
-**VWO runs before the page appears.** The A/B testing script is inline in `nuxt.config.js` and hides the page for up to 2 seconds while it loads its settings. Consider it when the first load looks slow or blank. See [Analytics and experiments](analytics.md#open-a-page-without-vwo).
 
 ## Common changes
 

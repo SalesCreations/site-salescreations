@@ -9,7 +9,7 @@ This is Rafael Sales' portfolio and blog. It lets the owner publish from a visua
 - Content, drafts, Visual Editor: [docs/content-editing.md](docs/content-editing.md)
 - Keys, Netlify, deploys: [docs/environment-and-deploy.md](docs/environment-and-deploy.md)
 - Data flow, rendering, decisions: [docs/architecture.md](docs/architecture.md)
-- PostHog events, VWO: [docs/analytics.md](docs/analytics.md)
+- PostHog events: [docs/analytics.md](docs/analytics.md)
 - Something fails: [docs/troubleshooting.md](docs/troubleshooting.md)
 
 ## Method
