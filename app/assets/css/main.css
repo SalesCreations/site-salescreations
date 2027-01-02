@@ -1,3 +1,43 @@
+/* ======
+  THEME
+====== */
+
+:root {
+  --color-page: #fff;
+  --color-ink: #000;
+  --color-highlight-soft: #fff88f;
+  --color-skeleton-from: hsl(200, 20%, 80%);
+  --color-skeleton-to: hsl(200, 20%, 95%);
+  --color-timeline-start: rgba(0, 0, 0, 0.3);
+  /* Where the yellow mark of the current page starts */
+  --underline-top: 70%;
+}
+
+/* Only on screens: printed pages stay light. The `dark:` classes do the same, see `nuxt.config.js` */
+@media screen {
+  :root.dark {
+    color-scheme: dark;
+    --color-page: #121212;
+    --color-ink: #f5f5f5;
+    --color-highlight-soft: #3d3600;
+    --color-skeleton-from: hsl(200, 6%, 18%);
+    --color-skeleton-to: hsl(200, 6%, 28%);
+    --color-timeline-start: rgba(255, 255, 255, 0.3);
+    /* Lower than in the light theme: light text is hard to read on yellow */
+    --underline-top: 90%;
+  }
+
+  .dark a.link:hover,
+  .dark ::selection {
+    color: #000;
+  }
+}
+
+html {
+  background-color: var(--color-page);
+  color: var(--color-ink);
+}
+
 /* ====== 
   EFFECT LINK 
 ====== */

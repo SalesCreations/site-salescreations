@@ -38,7 +38,7 @@ There are no automated tests, linter or CI checks beyond the Netlify deploy prev
 
 1. Stop the dev server, because both use `.nuxt`, and run `pnpm generate`. It must finish, and its list of pages must include the ones you touched.
 2. Read the output for `request failed with status`. The build succeeds even when an API rejects its key, and that section is empty.
-3. Open the changed page in both languages, by direct link **and** through the menu. They load data differently.
+3. Open the changed page in both languages and both themes, by direct link **and** through the menu. They load data differently.
 4. If you touched keys or configuration, search `.output/public` for the private values. There must be no match.
 5. In the pull request, say what you did not test.
 

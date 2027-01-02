@@ -1,5 +1,5 @@
 <template>
-  <div v-show="isloaded==false" class="py-8 px-10 bg-white my-5 rounded border-2 border-gray-400">
+  <div v-show="isloaded==false" class="py-8 px-10 bg-page my-5 rounded border-2 border-gray-400 dark:border-gray-600">
     <div class="card__title mb-3">
       <div class="skeleton skeleton-text skeleton-pre-title"></div>
       <div class="skeleton skeleton-text skeleton-title"></div>
@@ -11,7 +11,7 @@
     </div>
   </div>
 
-  <div v-show="isloaded==true" id="card-project" class="py-8 px-10 bg-white my-5 rounded border-2 border-black">
+  <div v-show="isloaded==true" id="card-project" class="py-8 px-10 bg-page my-5 rounded border-2 border-ink">
     <NuxtLink :to="`/work/${project.slug}`" class="link-post flex flex-col sm:flex-row">
       <div class="descriptions">
         <p class="tag-project text-sm font-thin">{{ project.content.type }} - {{ project.content.year }}</p>
@@ -76,10 +76,10 @@ onMounted(() => {
 
 @keyframes skeleton-loading {
   0% {
-    background-color: hsl(200, 20%, 80%);
+    background-color: var(--color-skeleton-from);
   }
   100% {
-    background-color: hsl(200, 20%, 95%);
+    background-color: var(--color-skeleton-to);
   }
 }
 

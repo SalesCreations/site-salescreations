@@ -4,32 +4,32 @@
       <div class="col-span-10 flex flex-col flex-wrap content-center">
         <h1 class="text-4xl md:text-5xl font-black mb-2">{{ project.content.title }}</h1>
         <img class="image-project" :src="project.content.cover.filename" alt="Header Image" width="895.875" height="318.719" />
-        <div class="infos-project mt-10 py-6 border-t border-b grid grid-flow-row grid-cols-2 sm:grid-cols-5 grid-rows-1 gap-3">
+        <div class="infos-project mt-10 py-6 border-t border-b dark:border-gray-700 grid grid-flow-row grid-cols-2 sm:grid-cols-5 grid-rows-1 gap-3">
           <div class="company-info">
             <h6 class="font-serif font-bold text-base">Company</h6>
-            <p class="font-serif text-sm text-gray-500">{{ project.content.company }}</p>
+            <p class="font-serif text-sm text-gray-500 dark:text-gray-400">{{ project.content.company }}</p>
           </div>
           <div class="team-info">
             <h6 class="font-serif font-bold text-base">Team</h6>
-            <ul class="font-serif text-sm text-gray-500">
+            <ul class="font-serif text-sm text-gray-500 dark:text-gray-400">
               <StoryblokBlock v-for="block in project.content.team" :key="block._uid" :block="block" />
             </ul>
           </div>
           <div class="tools-info">
             <h6 class="font-serif font-bold text-base">Tools</h6>
-            <ul class="font-serif text-sm text-gray-500">
+            <ul class="font-serif text-sm text-gray-500 dark:text-gray-400">
               <StoryblokBlock v-for="block in project.content.tool" :key="block._uid" :block="block" />
             </ul>
           </div>
           <div class="roles-info">
             <h6 class="font-serif font-bold text-base">Roles</h6>
-            <ul class="font-serif text-sm text-gray-500">
+            <ul class="font-serif text-sm text-gray-500 dark:text-gray-400">
               <StoryblokBlock v-for="block in project.content.role" :key="block._uid" :block="block" />
             </ul>
           </div>
           <div class="year-info">
             <h6 class="font-serif font-bold text-base">Year</h6>
-            <p class="font-serif text-sm text-gray-500">{{ project.content.year }}</p>
+            <p class="font-serif text-sm text-gray-500 dark:text-gray-400">{{ project.content.year }}</p>
           </div>
         </div>
       </div>
@@ -147,7 +147,7 @@ useHead({
 #project-content ul {
   @apply font-serif;
   @apply text-lg;
-  @apply text-gray-800;
+  @apply text-gray-800 dark:text-gray-300;
   @apply tracking-wide;
   @apply mb-5;
 }
@@ -174,7 +174,7 @@ useHead({
   z-index: 1;
 }
 #project-content blockquote p:first-child:before {
-  @apply text-gray-200;
+  @apply text-gray-200 dark:text-gray-700;
   content: '\201C';
   font-size: 6em;
   font-weight: 700;
@@ -198,7 +198,7 @@ useHead({
   -moz-print-color-adjust: exact;
 }
 #project-content a {
-  @apply text-blue-600;
+  @apply text-blue-600 dark:text-blue-400;
   @apply underline;
 }
 #project-content ul {

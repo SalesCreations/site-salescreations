@@ -3,7 +3,7 @@
     <SharedHeader :title="$t('writing')" img="image-header-writing.png" />
     <main>
       <section class="writing-section mt-6">
-        <ul class="last-posts divide-y divide-gray-300">
+        <ul class="last-posts divide-y divide-gray-300 dark:divide-gray-700">
           <li v-for="post in posts" :key="post.id">
             <CardsCardPost :post="post" />
           </li>

@@ -1,5 +1,5 @@
 <template>
-  <section class="comments-section mt-16 pt-10 border-t border-gray-200">
+  <section class="comments-section mt-16 pt-10 border-t border-gray-200 dark:border-gray-700">
     <h2 class="font-serif font-bold text-3xl mb-8">{{ $t('comments') }}</h2>
     <div ref="container" />
   </section>
@@ -20,11 +20,29 @@ const props = defineProps({
 })
 
 const { locale } = useI18n()
+const { isDark } = useTheme()
 const container = ref(null)
 
+const GISCUS_ORIGIN = 'https://giscus.app'
+const giscusTheme = () => (isDark.value ? 'transparent_dark' : 'light')
+const updateTheme = () => {
+  const frame = container.value?.querySelector('iframe.giscus-frame')
+  frame?.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, GISCUS_ORIGIN)
+}
+watch(isDark, updateTheme)
+
+// The frame loads late, and misses a theme change made before that. Its first message says it is ready.
+const onGiscusReady = (event) => {
+  if (event.origin !== GISCUS_ORIGIN) return
+  window.removeEventListener('message', onGiscusReady)
+  updateTheme()
+}
+onUnmounted(() => window.removeEventListener('message', onGiscusReady))
+
 onMounted(() => {
+  window.addEventListener('message', onGiscusReady)
   const script = document.createElement('script')
-  script.src = 'https://giscus.app/client.js'
+  script.src = `${GISCUS_ORIGIN}/client.js`
   script.async = true
   script.crossOrigin = 'anonymous'
   Object.assign(script.dataset, {
@@ -39,7 +57,7 @@ onMounted(() => {
     strict: '1',
     reactionsEnabled: '1',
     inputPosition: 'top',
-    theme: 'light',
+    theme: giscusTheme(),
     lang: locale.value === 'pt-br' ? 'pt' : 'en',
     loading: 'lazy',
   })

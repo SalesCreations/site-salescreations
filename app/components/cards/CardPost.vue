@@ -14,7 +14,7 @@
 
   <div v-show="isloaded==true" class="card-post py-5">
     <NuxtLink :to="`/${post.full_slug}`" class="link-post">
-      <h3 class="post-title text-4xl font-bold leading-none mb-3 text-gray-600">
+      <h3 class="post-title text-4xl font-bold leading-none mb-3 text-gray-600 dark:text-gray-300">
         {{ post.content.portuguese ? '🇧🇷' : '🇬🇧' }}{{ post.content.title }}
       </h3>
       <p class="post-intro text-base mb-5">
@@ -80,10 +80,10 @@ onMounted(() => {
 
 @keyframes skeleton-loading {
   0% {
-    background-color: hsl(200, 20%, 80%);
+    background-color: var(--color-skeleton-from);
   }
   100% {
-    background-color: hsl(200, 20%, 95%);
+    background-color: var(--color-skeleton-to);
   }
 }
 

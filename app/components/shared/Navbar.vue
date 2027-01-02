@@ -9,7 +9,7 @@
       <!-- NAVIGATION DESKTOP -->
       <div class="hidden sm:block ml-auto">
         <div class="flex">
-          <div class="pages flex space-x-10">
+          <div class="pages flex space-x-5 xl:space-x-10">
             <NuxtLink :to="localePath('/work/')" class="link rounded-md text-base"> {{ $t('work') }} </NuxtLink>
             <NuxtLink :to="localePath('/about/')" class="link rounded-md text-base"> {{ $t('about') }} </NuxtLink>
             <NuxtLink :to="localePath('/experiments/')" class="link rounded-md text-base"> {{ $t('experiments') }} </NuxtLink>
@@ -24,21 +24,22 @@
               <img src="@/assets/images/flags/brazil-flag.svg" class="flag-img w-6 h-6" alt="brazil-flag" />
             </nuxt-link>
           </div>
+          <ButtonsButtonTheme class="ml-4 -my-2" />
         </div>
       </div>
       <!-- NAVIGATION MOBILE -->
-      <div class="ml-auto sm:hidden">
+      <div class="ml-auto sm:hidden flex items-center space-x-2">
+        <ButtonsButtonTheme />
         <button
           type="button"
           class="
-            bg-white
+            bg-page
             rounded-md
             p-2
             inline-flex
             items-center
             justify-center
-            text-gray-400
-            hover:text-gray-500 hover:bg-gray-100
+            hover:bg-gray-100 dark:hover:bg-gray-800
             focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500
           "
           aria-expanded="false"
@@ -50,7 +51,7 @@
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
-            stroke="black"
+            stroke="currentColor"
             aria-hidden="true"
           >
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -58,7 +59,7 @@
         </button>
       </div>
     </div>
-    <div :class="`dropdow-nav bg-white w-100 sm:hidden ${dropdowNav ? 'active' : ''}`">
+    <div :class="`dropdow-nav bg-page w-100 sm:hidden ${dropdowNav ? 'active' : ''}`">
       <div class="flex flex-col">
         <NuxtLink :to="localePath('/')" class="link rounded-md text-base my-2" @click="dropdowNav = false"> {{ $t('home') }} </NuxtLink>
         <NuxtLink :to="localePath('/work/')" class="link rounded-md text-base my-2" @click="dropdowNav = false"> {{ $t('work') }} </NuxtLink>
@@ -113,11 +114,11 @@ let dropdowNav = ref(false);
   content: ' ';
   display: block;
   position: absolute;
-  top: 70%;
+  top: var(--underline-top);
   right: 0;
   bottom: 0;
   left: 0;
-  inset: 70% 0 0 0;
+  inset: var(--underline-top) 0 0 0;
   background: #ffd600;
   z-index: -1;
 }

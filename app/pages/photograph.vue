@@ -189,7 +189,7 @@ const photos = computed(() => {
   content: ' ';
   display: block;
   position: absolute;
-  top: 70%;
+  top: var(--underline-top);
   right: 0;
   bottom: 0;
   left: 0;

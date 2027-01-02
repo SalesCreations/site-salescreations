@@ -1,7 +1,7 @@
 <template>
   <div v-editable="event" class="card-timeline" :date-is="$dayjs(event.datetime).format('YYYY')">
     <h4 class="text-xl font-black">{{ event.title }}</h4>
-    <p class="text-gray-700">
+    <p class="text-gray-700 dark:text-gray-300">
       {{ event.description }}
     </p>
   </div>
@@ -45,6 +45,6 @@ const props = defineProps({
   background: #b6b6b6;
 }
 .card-timeline:first-child {
-  border-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3) 60%) 1 100%;
+  border-image: linear-gradient(to bottom, transparent, var(--color-timeline-start) 60%) 1 100%;
 }
 </style>
