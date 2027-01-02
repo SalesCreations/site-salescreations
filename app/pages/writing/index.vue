@@ -75,6 +75,6 @@ let isEnglishI18n = locale.value === 'en';
 // Request Storyblok API and generate 'posts'
 // =======================
 
-const posts = await useStoryblokStories(isEnglishI18n ? '[default]/writing/' : '[default]/pt-br/writing')
+const posts = await useStoryblokArticles(isEnglishI18n ? '[default]/writing/' : '[default]/pt-br/writing')
 
 </script>

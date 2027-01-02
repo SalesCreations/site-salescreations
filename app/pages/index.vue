@@ -23,7 +23,7 @@
       <section class="writing-section mt-10">
         <h2 class="text-5xl font-black py-5">{{ $t('writing') }}</h2>
         <ul class="last-posts divide-y divide-gray-300 dark:divide-gray-700">
-          <li v-for="post in latestPosts" :key="post.id">
+          <li v-for="post in posts.slice(0, 3)" :key="post.id">
             <CardsCardPost :post="post" />
           </li>
         </ul>
@@ -101,13 +101,7 @@ const projects = await useStoryblokStories('work')
 // Request Storyblok API and generate 'posts'
 // =======================
 
-const posts = await useStoryblokStories(isEnglishI18n ? '[default]/writing/' : '[default]/pt-br/writing')
-
-// Storyblok returns the order of the editor, not of the dates. A draft has no publication date yet
-const postDate = (post) => post.first_published_at || post.created_at
-const latestPosts = computed(() =>
-  [...posts.value].sort((a, b) => postDate(b).localeCompare(postDate(a))).slice(0, 3)
-)
+const posts = await useStoryblokArticles(isEnglishI18n ? '[default]/writing/' : '[default]/pt-br/writing')
 </script>
 
 <style lang="postcss" scoped>

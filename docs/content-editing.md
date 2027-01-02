@@ -64,7 +64,7 @@ The names are the ones in Storyblok. If you rename a field there, the site stops
 | `tags` | Lists and article page |
 | `portuguese` | Lists: 🇧🇷 when on, 🇬🇧 when off. It does not change the address |
 
-The date is the first time the story was published, and editing does not change it. To change it, edit **First published date** in the story's settings. A translation should have the date of the original article. The home page shows the three articles with the most recent dates.
+The date is the first time the story was published, and editing does not change it. To change it, edit **First published date** in the story's settings. A translation should have the date of the original article. The lists show the most recent date first, and the home page shows only the first three articles.
 
 The names of the tags are translated in `tagNames`, in `i18n/locales/*.json`. If you add an option to the `tags` field in Storyblok, add its name to both files: until then, the site shows the value as it is in Storyblok.
 
