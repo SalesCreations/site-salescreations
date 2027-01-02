@@ -15,7 +15,7 @@ This is Rafael Sales' portfolio and blog. It lets the owner publish from a visua
 ## Method
 
 - Use the Node version in `.nvmrc` (`nvm use`) and pnpm. Do not create a `package-lock.json` or a `yarn.lock`.
-- Load Storyblok content through `useStoryblokStories` (the stories of a folder) or `useStoryblokStory` (one story) from `app/composables/useStoryblokContent.js`. They choose draft or published content.
+- Load Storyblok content through `useStoryblokStories` (the stories of a folder), `useStoryblokArticles` (the same, newest first) or `useStoryblokStory` (one story) from `app/composables/useStoryblokContent.js`. They choose draft or published content.
 - Call APIs that need a private key from a route in `server/api`, and return only the fields the page uses. Copy `server/api/unsplash-photos.get.js`.
 - Put interface text in both `i18n/locales/en.json` and `i18n/locales/pt-br.json`, and build links with `localePath`.
 - Components in `app/storyblok/` receive the block as the `block` prop. Add `v-editable="block"` to their root element. Follow the [@storyblok/nuxt 12 documentation](https://www.storyblok.com/docs/libraries/js/nuxt-sdk), not older examples with `blok` or `StoryblokComponent`.

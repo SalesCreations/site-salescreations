@@ -30,14 +30,13 @@ export default defineNuxtConfig({
       ],
       script:[
         {
-          // Sets the theme before the page appears.
+          // Sets the theme before the page appears: light, unless the visitor chose dark.
           // The button that changes the theme uses app/composables/useTheme.js
           innerHTML: `
             (function() {
-              var saved;
-              try { saved = localStorage.getItem('theme') } catch (e) {}
-              var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-              if (dark) document.documentElement.classList.add('dark');
+              try {
+                if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+              } catch (e) {}
             })();
           `,
         }

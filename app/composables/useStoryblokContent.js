@@ -33,3 +33,12 @@ export const useStoryblokStories = async (folder) => {
 
   return data
 }
+
+// Loads the articles of a folder, newest first. Storyblok returns the order of the editor, not of the dates.
+export const useStoryblokArticles = async (folder) => {
+  const stories = await useStoryblokStories(folder)
+  // A draft has no publication date yet
+  const date = (story) => story.first_published_at || story.created_at
+
+  return computed(() => [...stories.value].sort((a, b) => date(b).localeCompare(date(a))))
+}
