@@ -20,11 +20,11 @@
       <p class="post-intro text-base mb-5">
         {{ post.content.intro }}
       </p>
-      <div class="post-info flex space-x-4 text-sm font-bold">
+      <div class="post-info flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold">
         <strong>{{ $dayjs(post.first_published_at).format('MMM DD, YYYY') }}</strong>
         <!-- <strong>{{ time.text }}</strong> -->
+        <ArticlesTags :tags="post.content.tags" class="font-normal" />
       </div>
-      <ArticlesTags :tags="post.content.tags" class="mt-4" />
     </NuxtLink>
   </div>
 </template>
