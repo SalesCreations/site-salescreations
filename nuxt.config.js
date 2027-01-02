@@ -54,6 +54,12 @@ export default defineNuxtConfig({
     '@nuxtjs/sitemap',
     '@storyblok/nuxt',
   ],
+  tailwindcss: {
+    config: {
+      // The module only scans the default Nuxt folders. Without this, classes used only in Storyblok blocks get no CSS
+      content: { files: ['./app/storyblok/**/*.vue'] },
+    },
+  },
   i18n: {
     defaultLocale: 'en',
     locales: [
