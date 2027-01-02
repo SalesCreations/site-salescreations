@@ -1,6 +1,6 @@
 <template>
   <div id="about-page">
-    <SharedHeader :title="$t('about')" img="image-header-about.png" />
+    <SharedHeader :title="$t('about')" img="image-header-about.png" photo />
     <main>
       <section class="description-section">
         <h6 class="font-bold text-xl">{{$t('hello')}}</h6>

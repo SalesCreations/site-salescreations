@@ -7,7 +7,7 @@
     @mouseenter="checkTitle"
     @focus="checkTitle"
   >
-    <div class="cover rounded border border-black overflow-hidden bg-gray-100 mb-3">
+    <div class="cover rounded border border-ink overflow-hidden bg-gray-100 dark:bg-gray-800 mb-3">
       <img :src="book.cover" alt="" loading="lazy" class="h-full w-full object-contain" />
     </div>
     <div class="relative">
@@ -16,16 +16,16 @@
       <span
         v-if="isTruncated"
         aria-hidden="true"
-        class="tooltip absolute bottom-full left-0 w-full mb-1 p-2 rounded bg-black text-white text-xs pointer-events-none"
+        class="tooltip absolute bottom-full left-0 w-full mb-1 p-2 rounded bg-ink text-page text-xs pointer-events-none"
       >
         {{ book.title }}
       </span>
     </div>
-    <p class="text-xs text-gray-500 truncate">{{ book.author }}</p>
+    <p class="text-xs text-gray-500 dark:text-gray-400 truncate">{{ book.author }}</p>
     <p v-if="book.rating" class="text-sm" role="img" :aria-label="$t('bookRating', { rating: book.rating })">
-      {{ '★'.repeat(book.rating) }}<span class="text-gray-300">{{ '★'.repeat(5 - book.rating) }}</span>
+      {{ '★'.repeat(book.rating) }}<span class="text-gray-300 dark:text-gray-600">{{ '★'.repeat(5 - book.rating) }}</span>
     </p>
-    <p v-if="book.readYear" class="text-xs text-gray-500">{{ $t('bookReadIn', { year: book.readYear }) }}</p>
+    <p v-if="book.readYear" class="text-xs text-gray-500 dark:text-gray-400">{{ $t('bookReadIn', { year: book.readYear }) }}</p>
   </a>
 </template>
 
@@ -50,7 +50,7 @@ const checkTitle = () => {
   aspect-ratio: 2 / 3;
 }
 .card-book:hover h3 {
-  background-color: #fff88f;
+  background-color: var(--color-highlight-soft);
 }
 .tooltip {
   visibility: hidden;

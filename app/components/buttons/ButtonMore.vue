@@ -21,7 +21,7 @@ const props = defineProps({
     iconColor: {
       type: String,
       required: false,
-      default: 'black',
+      default: 'currentColor',
     },
 })
 </script>

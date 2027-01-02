@@ -22,7 +22,7 @@
       </section>
       <section class="writing-section mt-10">
         <h2 class="text-5xl font-black py-5">{{ $t('writing') }}</h2>
-        <ul class="last-posts divide-y divide-gray-300">
+        <ul class="last-posts divide-y divide-gray-300 dark:divide-gray-700">
           <li v-for="(post, key) in posts" :key="`post--${key}`">
             <CardsCardPost :post="post" />
           </li>

@@ -1,10 +1,10 @@
 <template>
-  <div class="card-repo no-flicker relative pt-5 pb-3 px-5 rounded border border-black min-w-full">
+  <div class="card-repo no-flicker relative pt-5 pb-3 px-5 rounded border border-ink min-w-full">
     <a :href="repo.url" target="_blank" rel="noreferrer" class="link-repo">
       <IconsIconGithub width="37" height="35" class="mb-1" />
       <h3 class="text-lg font-black mb-2">{{ repo.name }}</h3>
       <p class="text-sm mb-4">{{ truncateText(repo.description, 65) }}</p>
-      <p class="text-xs text-gray-500">
+      <p class="text-xs text-gray-500 dark:text-gray-400">
         <strong>tags:</strong>
         <span v-for="(topic, key) in repo.repositoryTopics.nodes" :key="`${key}_${topic.topic.name}`">
           {{ topic.topic.name }} <span v-if="key < repo.repositoryTopics.nodes.length - 1">, </span>
@@ -37,6 +37,6 @@ const truncateText = (string, maxLength, end = '...') => {
   min-height: 243px;
 }
 .card-repo:hover {
-  background-color: #fff88f;
+  background-color: var(--color-highlight-soft);
 }
 </style>

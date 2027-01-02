@@ -33,6 +33,7 @@ Without a preview token, development shows published content and prints a warnin
 | `app/storyblok/` | One component per Storyblok block; the file name is the block name |
 | `app/components/` | Interface components, named by folder: `cards/CardPost.vue` is `CardsCardPost` |
 | `app/pages/` | Routes. Each one also exists under `/pt-br` |
+| `app/composables/useTheme.js` | Reads and changes the light or dark theme |
 | `i18n/locales/` | Interface text in both languages |
 
 ## Decisions
@@ -55,6 +56,8 @@ Without a preview token, development shows published content and prints a warnin
 
 **Tailwind also scans `app/storyblok/`.** `@nuxtjs/tailwindcss` only looks for classes in the default Nuxt folders, such as `app/components/` and `app/pages/`. A class used only in a Storyblok block then gets no CSS, without any warning: YouTube videos lost their 16:9 shape this way. `tailwindcss.config.content` in `nuxt.config.js` adds the folder. Do the same for any new folder with components outside the default ones.
 
+**The dark theme is a class on `<html>`.** The site follows the visitor's system until they use the button in the menu, and the browser then remembers the choice. The pages are built before anyone visits them, so they cannot contain the visitor's theme: an inline script in `nuxt.config.js` adds the `dark` class before the page appears, and there is no white flash. It runs after the VWO script, because VWO covers the page with a white layer that must also become dark. `app/composables/useTheme.js` changes the theme. Printed pages are always light.
+
 **Comments are GitHub Discussions.** `app/components/articles/Comments.vue` shows them with [giscus](https://giscus.app), so the site needs no database or private key. Visitors need a GitHub account to comment. The browser loads the comments directly from giscus.app, so new ones appear without a deploy. Each article has its own discussion, in each language, found by its Storyblok address (such as `pt-br/writing/meus-celulares`). The page address is not used because it can end with a slash or not. giscus creates the discussion at the first comment or reaction.
 
 **The address decides the language.** `detectBrowserLanguage` is off. When it is on, the home page sends visitors to another language while it loads, and the page mixes both.
@@ -68,6 +71,8 @@ Without a preview token, development shows published content and prints a warnin
 **VWO runs before the page appears.** The A/B testing script is inline in `nuxt.config.js` and hides the page for up to 2 seconds while it loads its settings. Consider it when the first load looks slow or blank. See [Analytics and experiments](analytics.md#open-a-page-without-vwo).
 
 ## Common changes
+
+**Add something with color.** Check it in both themes. Use `bg-page`, `text-ink` and `border-ink` instead of white and black: they change with the theme, and their values are in `app/assets/css/main.css`. Use `dark:` classes for other colors, such as `text-gray-700 dark:text-gray-300`, and `currentColor` in icons. Text on the yellow highlight must be black. `SharedHeader` inverts its image in the dark theme, which suits black and white drawings; add `photo` when the image is a photo.
 
 **Add a page.** Create it in `app/pages/`, add its text to both locale files, link it in `app/components/shared/Navbar.vue`, and add its route to `nitro.prerender.routes` and the robots `allow` list in `nuxt.config.js`.
 
