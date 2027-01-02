@@ -61,9 +61,12 @@ The names are the ones in Storyblok. If you rename a field there, the site stops
 | `intro` | Lists and search results, not on the article page |
 | `image` | Top of the article, and the preview when the link is shared |
 | `article` | The text |
+| `tags` | Lists and article page |
 | `portuguese` | Lists: 🇧🇷 when on, 🇬🇧 when off. It does not change the address |
 
-The date is the first time the story was published, and editing does not change it.
+The date is the first time the story was published, and editing does not change it. To change it, edit **First published date** in the story's settings. A translation should have the date of the original article.
+
+The names of the tags are translated in `tagNames`, in `i18n/locales/*.json`. If you add an option to the `tags` field in Storyblok, add its name to both files: until then, the site shows the value as it is in Storyblok.
 
 Comments appear below the text and are moderated in the repository's **Discussions** tab on GitHub. If you change an article's slug or folder, its comments stop appearing: rename the discussion to the new address and replace the `sha1` value in its text, as [giscus explains](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md).
 
