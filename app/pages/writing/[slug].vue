@@ -35,6 +35,7 @@
           <StoryblokRichText :document="post.content.article" :components="richTextComponents" />
         </article>
       </section>
+      <ArticlesComments :term="post.full_slug" />
     </main>
   </div>
 </template>

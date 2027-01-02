@@ -53,6 +53,8 @@ Without a preview token, development shows published content and prints a warnin
 
 **Article text is rendered with `StoryblokRichText`.** It turns Storyblok content into components without compiling templates in the browser. Code blocks use `app/components/articles/CodeBlock.vue`, which adds the colors.
 
+**Comments are GitHub Discussions.** `app/components/articles/Comments.vue` shows them with [giscus](https://giscus.app), so the site needs no database or private key. Visitors need a GitHub account to comment. The browser loads the comments directly from giscus.app, so new ones appear without a deploy. Each article has its own discussion, in each language, found by its Storyblok address (such as `pt-br/writing/meus-celulares`). The page address is not used because it can end with a slash or not. giscus creates the discussion at the first comment or reaction.
+
 **The address decides the language.** `detectBrowserLanguage` is off. When it is on, the home page sends visitors to another language while it loads, and the page mixes both.
 
 **Page addresses have no trailing slash in the code.** The links use `/work`. If `nitro.prerender.routes` used `/work/`, both forms would write the same file at the same time and could corrupt it. Netlify and the sitemap add the slash.
