@@ -65,6 +65,8 @@ The names are the ones in Storyblok. If you rename a field there, the site stops
 
 The date is the first time the story was published, and editing does not change it.
 
+Comments appear below the text and are moderated in the repository's **Discussions** tab on GitHub. If you change an article's slug or folder, its comments stop appearing: rename the discussion to the new address and replace the `sha1` value in its text, as [giscus explains](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md).
+
 **Project**
 
 | Field | Where it appears |
