@@ -26,6 +26,7 @@
             />
           </svg>
         </div>
+        <ArticlesTags :tags="post.content.tags" class="mb-6" />
         <div class="image-post" :style="`background-image: url('${post.content.image}')`" />
       </div>
     </header>

@@ -22,6 +22,18 @@
   "myPhotosOnUnsplash": "Minhas fotos no <a class='link link-active' href='https://unsplash.com/salescreations' target='_blank'>Unsplash</a>",
 	"photographDescription": "Lembro-me de quando criança, minha mãe me deixava levar a câmera fotográfica da família para tirar fotos das minhas duas primeiras viagens junto com a escola. Era uma câmera de filme fotográfico básica e lembro dela comprando os filmes com 24 poses 😂. Eu não tinha a 'preview' digital e só sabia como a foto ficou quando foi revelada. Quando iniciei minha graduação, tinha a disciplina de fotografia ensinando o básico e seus aspectos e nos últimos anos, minha paixão por registrar momentos só aumentou.",
 	"comments": "Comentários",
+	"tags": "Tags",
+	"tagNames": {
+		"my-life": "Minha vida",
+		"design": "Design",
+		"inspiration": "Inspiração",
+		"development": "Desenvolvimento",
+		"nuxt": "Nuxt",
+		"code": "Código",
+		"step-by-step": "Passo a passo",
+		"technology": "Tecnologia",
+		"mobile": "Celular"
+	},
 	"darkMode": "Modo escuro",
 	"hello": "Olá!",
 	"aboutDescriptionOne": "Eu sou <strong>Rafael Sales</strong>, mas você pode me chamar de <strong>'Sales'</strong>, um designer de produto e desenvolvedor front-end de {age} anos de idade que gosta muito de co-criar soluções para problemas complexos do dia a dia, unindo tecnologia e design que são minhas duas paixões.",

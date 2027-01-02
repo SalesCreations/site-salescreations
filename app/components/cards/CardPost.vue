@@ -24,6 +24,7 @@
         <strong>{{ $dayjs(post.first_published_at).format('MMM DD, YYYY') }}</strong>
         <!-- <strong>{{ time.text }}</strong> -->
       </div>
+      <ArticlesTags :tags="post.content.tags" class="mt-4" />
     </NuxtLink>
   </div>
 </template>
